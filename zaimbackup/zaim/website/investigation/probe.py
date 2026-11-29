@@ -108,7 +108,8 @@ class SplitReceiptProbe:
 
     async def run(self, query: MoneyDetailsQuery) -> list[str]:
         """Return the lines describing what the browser fetched for the first split receipt in `query`."""
-        async with ZaimSession(self.config).open() as browser:
+        session = ZaimSession(self.config)
+        async with session.open() as browser:
             browser.page.on("response", self.recorder.on_response)
             self.recorder.step = "list"
             details = await ZaimMoneyPage(browser).fetch_details(query)
