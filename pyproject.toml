@@ -11,13 +11,19 @@ name = "zaimbackup"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
+    # Pinned to the version that the devcontainer image bundles browsers for (see .devcontainer/compose.yaml).
+    "playwright==1.65.2",
     "pydantictypes",
+    "pyotp",
     "pyyaml",
+    # TODO: Remove after the final backup, since the Zaim API will be discontinued on 2026-12-07.
     "pyzaim",
 ]
 
 [tool.setuptools.packages.find]
 include = [
+    "playwrightscraping",
+    "playwrightscraping.*",
     "zaimbackup",
     "zaimbackup.*",
 ]
