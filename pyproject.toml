@@ -11,7 +11,7 @@ name = "zaimbackup"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
-    # Pinned to the version that the base Docker image bundles browsers for (see Dockerfile).
+    # Pinned to the version that the devcontainer image bundles browsers for (see .devcontainer/compose.yaml).
     "playwright==1.65.2",
     "pydantictypes",
     "pyotp",
@@ -22,6 +22,8 @@ dependencies = [
 
 [tool.setuptools.packages.find]
 include = [
+    "playwrightscraping",
+    "playwrightscraping.*",
     "zaimbackup",
     "zaimbackup.*",
 ]
