@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+from dataclasses import asdict
 from logging import DEBUG
 from logging import getLogger
 from typing import TYPE_CHECKING
@@ -135,7 +136,7 @@ class Move:
         self.account_to_be_replaced = config.account_id_manually_input
         self.account_to_replace_with = config.account_id_api_connection
         self.join = Joiner(config)
-        zaim_api = ZaimAPI(**config.api)
+        zaim_api = ZaimAPI(**asdict(config.api))
         self.dictionary_move_process: dict[str, AbstractMove[Any]] = {
             "transfer": MoveTransfer(zaim_api, self.account_to_be_replaced, self.account_to_replace_with),
             "payment": MovePayment(zaim_api, self.account_to_be_replaced, self.account_to_replace_with),

@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import csv
+from dataclasses import asdict
 from pathlib import Path
 from typing import TYPE_CHECKING
 from typing import Any
@@ -59,7 +60,7 @@ class ZaimCache:
     DUMP_ACCOUNTS = DIRECTORY_CACHE / "zaim_accounts.yml"
 
     def __init__(self, config: Config) -> None:
-        self.zaim_api = ZaimApi(**config.api)
+        self.zaim_api = ZaimApi(**asdict(config.api))
 
     def dump_to_yaml(self, dictionary: list[dict[str, Any]], file: Path) -> None:
         file.write_text(yaml.safe_dump(dictionary, allow_unicode=True), encoding="utf-8")

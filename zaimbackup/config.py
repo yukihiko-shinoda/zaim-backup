@@ -4,6 +4,7 @@
 
 from abc import ABC
 from abc import abstractmethod
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -23,8 +24,39 @@ FILE_NAME_ACCOUNT_ID_MANUALLY_INPUT = "zaim_account_move_account_id_manually_inp
 FILE_NAME_ACCOUNT_ID_API_CONNECTION = "zaim_account_move_account_id_api_connection"
 
 
+@dataclass(frozen=True)
+class ApiConfig:
+    """Keyword arguments of ZaimApi, expanded by `ZaimApi(**asdict(api_config))`."""
+
+    consumer_id: str
+    consumer_secret: str
+    access_token: str
+    access_token_secret: str
+    oauth_verifier: str
+
+
+@dataclass(frozen=True)
+class Config:
+    """Config for the Zaim API and move.py."""
+
+    api: ApiConfig
+    account_id_manually_input: int | None = None
+    account_id_api_connection: int | None = None
+
+    @classmethod
+    def load(cls, *, path_secrets: Path = PATH_SECRETS, path_config_yml: Path = PATH_CONFIG_YML) -> Config:
+        """Load the config from Docker secrets, falling back to config.yml."""
+        sources: tuple[ConfigSource, ...] = (DockerSecrets(path_secrets), ConfigYml(path_config_yml))
+        for source in sources:
+            if source.exists():
+                return source.load()
+        paths = ", ".join(str(source.path) for source in sources)
+        msg = f"No config found in: {paths}"
+        raise FileNotFoundError(msg)
+
+
 class ConfigSource(ABC):
-    """Source of the config, loaded into the same shape as config.yml."""
+    """Source of the config."""
 
     def __init__(self, path: Path) -> None:
         self.path = path
@@ -34,8 +66,8 @@ class ConfigSource(ABC):
         """Return whether this source holds every value required by the API."""
 
     @abstractmethod
-    def load(self) -> dict[str, Any]:
-        """Return the config in the same shape as config.yml."""
+    def load(self) -> Config:
+        """Load the config from this source."""
 
 
 class DockerSecrets(ConfigSource):
@@ -48,12 +80,12 @@ class DockerSecrets(ConfigSource):
     def exists(self) -> bool:
         return all((self.path / name).is_file() for _, name in FILE_NAMES_API)
 
-    def load(self) -> dict[str, Any]:
-        return {
-            "api": {key: self._read(name) for key, name in FILE_NAMES_API},
-            "account_id_manually_input": self._read_account_id(FILE_NAME_ACCOUNT_ID_MANUALLY_INPUT),
-            "account_id_api_connection": self._read_account_id(FILE_NAME_ACCOUNT_ID_API_CONNECTION),
-        }
+    def load(self) -> Config:
+        return Config(
+            api=ApiConfig(**{key: self._read(name) for key, name in FILE_NAMES_API}),
+            account_id_manually_input=self._read_account_id(FILE_NAME_ACCOUNT_ID_MANUALLY_INPUT),
+            account_id_api_connection=self._read_account_id(FILE_NAME_ACCOUNT_ID_API_CONNECTION),
+        )
 
     def _read(self, name: str) -> str:
         return (self.path / name).read_text(encoding="utf-8").strip()
@@ -68,31 +100,10 @@ class ConfigYml(ConfigSource):
     def exists(self) -> bool:
         return self.path.is_file()
 
-    def load(self) -> dict[str, Any]:
+    def load(self) -> Config:
         config: dict[str, Any] = safe_load(self.path.read_text(encoding="utf-8"))
-        return config
-
-
-# Reason: Actually dataclass. pylint: disable-next=too-few-public-methods
-class Config:
-    """Load the Zaim API config from Docker secrets, falling back to config.yml."""
-
-    def __init__(
-        self,
-        *,
-        path_secrets: Path = PATH_SECRETS,
-        path_config_yml: Path = PATH_CONFIG_YML,
-    ) -> None:
-        config = self._select_source(DockerSecrets(path_secrets), ConfigYml(path_config_yml)).load()
-        self.api = config["api"]
-        self.account_id_manually_input = config.get("account_id_manually_input")
-        self.account_id_api_connection = config.get("account_id_api_connection")
-
-    @staticmethod
-    def _select_source(*sources: ConfigSource) -> ConfigSource:
-        for source in sources:
-            if source.exists():
-                return source
-        paths = ", ".join(str(source.path) for source in sources)
-        msg = f"No config found in: {paths}"
-        raise FileNotFoundError(msg)
+        return Config(
+            api=ApiConfig(**config["api"]),
+            account_id_manually_input=config.get("account_id_manually_input"),
+            account_id_api_connection=config.get("account_id_api_connection"),
+        )

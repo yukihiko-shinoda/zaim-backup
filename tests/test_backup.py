@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import csv
+from dataclasses import asdict
 from typing import TYPE_CHECKING
 from unittest.mock import MagicMock
 from unittest.mock import patch
@@ -50,10 +51,10 @@ def test_main_creates_money_csv(
     directory = tmp_path / "datasets" / "zaim-backup"
     with (
         patch("zaimbackup.backup.ZaimApi", return_value=mock_zaim_api) as mock_cls,
-        patch("zaimbackup.backup.Config", return_value=fake_config),
+        patch("zaimbackup.backup.Config.load", return_value=fake_config),
     ):
         main(directory)
-    mock_cls.assert_called_once_with(**fake_config.api)
+    mock_cls.assert_called_once_with(**asdict(fake_config.api))
     mock_zaim_api.get_data.assert_called_once()
     assert (directory / "money.csv").exists()
     assert yaml.safe_load((directory / "categories.yml").read_text(encoding="utf-8")) == [FAKE_CATEGORY]

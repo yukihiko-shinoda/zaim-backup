@@ -12,6 +12,7 @@ import pytest
 from zaimbackup.config import FILE_NAME_ACCOUNT_ID_API_CONNECTION
 from zaimbackup.config import FILE_NAME_ACCOUNT_ID_MANUALLY_INPUT
 from zaimbackup.config import FILE_NAMES_API
+from zaimbackup.config import ApiConfig
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -74,17 +75,20 @@ def mock_zaim_api() -> MagicMock:
     return mock
 
 
+FAKE_CREDENTIAL = "fake"
+
+
 @pytest.fixture
 def fake_config() -> MagicMock:
     """MagicMock standing in for Config; carries the expected .api shape."""
     cfg = MagicMock()
-    cfg.api = {
-        "consumer_id": "fake",
-        "consumer_secret": "fake",  # nosec: B105 -- fake credentials
-        "access_token": "fake",
-        "access_token_secret": "fake",
-        "oauth_verifier": "fake",
-    }
+    cfg.api = ApiConfig(
+        consumer_id=FAKE_CREDENTIAL,
+        consumer_secret=FAKE_CREDENTIAL,
+        access_token=FAKE_CREDENTIAL,
+        access_token_secret=FAKE_CREDENTIAL,
+        oauth_verifier=FAKE_CREDENTIAL,
+    )
     cfg.account_id_manually_input = 100
     cfg.account_id_api_connection = 200
     return cfg
