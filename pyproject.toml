@@ -13,6 +13,7 @@ requires-python = ">=3.14"
 dependencies = [
     # Pinned to the version that the devcontainer image bundles browsers for (see .devcontainer/compose.yaml).
     "playwright==1.65.2",
+    "playwrightscraping",
     "pydantictypes",
     "pyotp",
     "pyyaml",
@@ -22,11 +23,12 @@ dependencies = [
 
 [tool.setuptools.packages.find]
 include = [
-    "playwrightscraping",
-    "playwrightscraping.*",
     "zaimbackup",
     "zaimbackup.*",
 ]
+
+[tool.uv.sources]
+playwrightscraping = { git = "https://github.com/yukihiko-shinoda/playwright-scraping" }
 
 [tool.bandit.assert_used]
 skips = [

@@ -831,6 +831,14 @@ wheels = [
 ]
 
 [[package]]
+name = "playwrightscraping"
+version = "0.1.0"
+source = { git = "https://github.com/yukihiko-shinoda/playwright-scraping#15a678c11b72aa1ed01dd0a195c6589b2cf16634" }
+dependencies = [
+    { name = "playwright" },
+]
+
+[[package]]
 name = "pluggy"
 version = "1.7.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1415,6 +1423,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "playwright" },
+    { name = "playwrightscraping" },
     { name = "pydantictypes" },
     { name = "pyotp" },
     { name = "pyyaml" },
@@ -1432,6 +1441,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "playwright", specifier = "==1.65.2" },
+    { name = "playwrightscraping", git = "https://github.com/yukihiko-shinoda/playwright-scraping" },
     { name = "pydantictypes" },
     { name = "pyotp" },
     { name = "pyyaml" },
