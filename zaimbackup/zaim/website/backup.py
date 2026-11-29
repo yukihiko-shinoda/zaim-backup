@@ -21,9 +21,9 @@ from datetime import datetime
 from typing import TYPE_CHECKING
 from typing import Any
 
+from zaimbackup.paths import DIRECTORY_WEBSITE
 from zaimbackup.zaim import JST
 from zaimbackup.zaim.website.cli import load_website_config
-from zaimbackup.zaim.website.dump import DIRECTORY_WEBSITE
 from zaimbackup.zaim.website.login import ZaimSession
 from zaimbackup.zaim.website.money import MoneyDetailsQuery
 from zaimbackup.zaim.website.money import ZaimMoneyPage
@@ -37,7 +37,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from playwrightscraping.async_api import ScrapingBrowser
-    from zaimbackup.config import WebsiteConfig
+    from zaimbackup.zaim.website.config import WebsiteConfig
     from zaimbackup.zaim.website.models import Item
 
 

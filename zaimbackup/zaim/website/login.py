@@ -11,13 +11,13 @@ import pyotp
 
 from playwrightscraping.async_api import ScrapingBrowser
 from playwrightscraping.page import WebPage
-from zaimbackup.backup import DIRECTORY_BACKUP
+from zaimbackup.paths import DIRECTORY_BACKUP
 
 if TYPE_CHECKING:
     from collections.abc import AsyncIterator
     from pathlib import Path
 
-    from zaimbackup.config import WebsiteConfig
+    from zaimbackup.zaim.website.config import WebsiteConfig
 
 # Holds session cookies, so it lives under ~/datasets with the backups, out of the repository and out of Claude Code's
 # reach.

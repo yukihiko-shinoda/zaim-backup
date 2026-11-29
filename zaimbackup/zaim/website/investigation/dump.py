@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: MIT
 """Save the raw `/money/details` JSON of a date range and print its structure without its values.
 
-Run as `uv run python -m zaimbackup.zaim.website.dump <start_date> <end_date>`, with ISO dates. The structure is for
-designing the website model: it can be shared without leaking amounts or comments, unlike the saved JSON.
+Run as `uv run python -m zaimbackup.zaim.website.investigation.dump <start_date> <end_date>`, with ISO dates. The
+structure is for designing the website model: it can be shared without leaking amounts or comments, unlike the saved
+JSON.
 """
 
 from __future__ import annotations
@@ -14,21 +15,19 @@ import sys
 from typing import TYPE_CHECKING
 from typing import Any
 
-from zaimbackup.backup import DIRECTORY_BACKUP
+from zaimbackup.paths import DIRECTORY_WEBSITE
 from zaimbackup.zaim.website.cli import load_website_config
 from zaimbackup.zaim.website.cli import parse_query
+from zaimbackup.zaim.website.investigation.skeleton import JsonSkeleton
 from zaimbackup.zaim.website.login import ZaimSession
 from zaimbackup.zaim.website.money import MoneyDetailsQuery
 from zaimbackup.zaim.website.money import ZaimMoneyPage
-from zaimbackup.zaim.website.skeleton import JsonSkeleton
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
     from pathlib import Path
 
-    from zaimbackup.config import WebsiteConfig
-
-DIRECTORY_WEBSITE = DIRECTORY_BACKUP / "website"
+    from zaimbackup.zaim.website.config import WebsiteConfig
 
 
 class MoneyDetailsDump:

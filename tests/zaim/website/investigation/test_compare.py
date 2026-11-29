@@ -1,19 +1,19 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 Yukihiko Shinoda
 # SPDX-License-Identifier: MIT
-"""Tests for zaimbackup.zaim.website.compare."""
+"""Tests for zaimbackup.zaim.website.investigation.compare."""
 
 from __future__ import annotations
 
 from datetime import date
 from typing import TYPE_CHECKING
 
-from tests.zaim.website.conftest import FAKE_ITEM
-from tests.zaim.website.conftest import FAKE_ITEM_LINKED
-from zaimbackup.zaim.website.compare import ApiBackup
-from zaimbackup.zaim.website.compare import Masters
-from zaimbackup.zaim.website.compare import MoneyComparison
-from zaimbackup.zaim.website.compare import ReceiptItemComparison
-from zaimbackup.zaim.website.compare import SavedWebsiteBackup
+from tests.zaim.website.investigation.conftest import FAKE_ITEM
+from tests.zaim.website.investigation.conftest import FAKE_ITEM_LINKED
+from zaimbackup.zaim.website.investigation.compare import ApiBackup
+from zaimbackup.zaim.website.investigation.compare import Masters
+from zaimbackup.zaim.website.investigation.compare import MoneyComparison
+from zaimbackup.zaim.website.investigation.compare import ReceiptItemComparison
+from zaimbackup.zaim.website.investigation.compare import SavedWebsiteBackup
 from zaimbackup.zaim.website.money import MoneyDetailsQuery
 
 if TYPE_CHECKING:

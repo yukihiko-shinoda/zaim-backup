@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 Yukihiko Shinoda
 # SPDX-License-Identifier: MIT
-"""Tests for zaimbackup.zaim.website.skeleton."""
+"""Tests for zaimbackup.zaim.website.investigation.skeleton."""
 
-from zaimbackup.zaim.website.skeleton import JsonSkeleton
+from zaimbackup.zaim.website.investigation.skeleton import JsonSkeleton
 
 
 class TestJsonSkeleton:

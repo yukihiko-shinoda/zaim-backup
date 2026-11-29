@@ -7,8 +7,8 @@ from __future__ import annotations
 import csv
 from typing import TYPE_CHECKING
 
-from zaimbackup.config import WebsiteConfig
 from zaimbackup.zaim.website.backup import WebsiteBackup
+from zaimbackup.zaim.website.config import WebsiteConfig
 from zaimbackup.zaim.website.zaim_csv import HEADER
 
 if TYPE_CHECKING:

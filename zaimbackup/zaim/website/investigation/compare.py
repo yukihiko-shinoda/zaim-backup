@@ -2,9 +2,9 @@
 # SPDX-License-Identifier: MIT
 """Compare the raw `/money/details` JSON with the API backup of the same date range, printing only counts.
 
-Run as `uv run python -m zaimbackup.zaim.website.compare <start_date> <end_date>` after `backup` saved the years of
-that range. The output holds no values, so it can be shared. Delete this module with the API code by 2027-01-07, since
-it reads the API backup.
+Run as `uv run python -m zaimbackup.zaim.website.investigation.compare <start_date> <end_date>` after `backup` saved
+the years of that range. The output holds no values, so it can be shared. Delete this module with the API code by
+2027-01-07, since it reads the API backup.
 """
 
 from __future__ import annotations
@@ -20,9 +20,9 @@ from typing import Any
 
 import yaml
 
-from zaimbackup.backup import DIRECTORY_BACKUP
+from zaimbackup.paths import DIRECTORY_BACKUP
+from zaimbackup.paths import DIRECTORY_WEBSITE
 from zaimbackup.zaim.website.cli import parse_query
-from zaimbackup.zaim.website.dump import DIRECTORY_WEBSITE
 
 if TYPE_CHECKING:
     from collections.abc import Callable

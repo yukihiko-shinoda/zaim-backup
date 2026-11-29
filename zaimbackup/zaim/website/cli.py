@@ -8,13 +8,11 @@ import argparse
 from datetime import date
 from typing import TYPE_CHECKING
 
-from zaimbackup.config import Config
+from zaimbackup.zaim.website.config import WebsiteConfig
 from zaimbackup.zaim.website.money import MoneyDetailsQuery
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
-
-    from zaimbackup.config import WebsiteConfig
 
 
 def parse_query(argv: Sequence[str] | None, description: str | None) -> MoneyDetailsQuery:
@@ -28,7 +26,7 @@ def parse_query(argv: Sequence[str] | None, description: str | None) -> MoneyDet
 
 def load_website_config() -> WebsiteConfig:
     """Return the website credentials, exiting with a hint when the Docker secrets are missing."""
-    config = Config.load().website
+    config = WebsiteConfig.load()
     if config is None:
         msg = "The website credentials are missing: set the zaim_website_* Docker secrets."
         raise SystemExit(msg)

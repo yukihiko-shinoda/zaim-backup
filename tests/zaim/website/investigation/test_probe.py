@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 Yukihiko Shinoda
 # SPDX-License-Identifier: MIT
-"""Tests for zaimbackup.zaim.website.probe."""
+"""Tests for zaimbackup.zaim.website.investigation.probe."""
 
 from __future__ import annotations
 
@@ -8,8 +8,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from zaimbackup.zaim.website.probe import SCRIPT_DESCRIBE_RECEIPT
-from zaimbackup.zaim.website.probe import describe_url
+from zaimbackup.zaim.website.investigation.probe import SCRIPT_DESCRIBE_RECEIPT
+from zaimbackup.zaim.website.investigation.probe import describe_url
 
 if TYPE_CHECKING:
     from playwright.sync_api import Page

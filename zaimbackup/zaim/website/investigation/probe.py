@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MIT
 """Find where the website keeps the items of a split receipt, printing only URLs and JSON structures.
 
-Run as `uv run python -m zaimbackup.zaim.website.probe <start_date> <end_date>` with a short range that holds a split
-receipt. It picks the first record with `child_ids`, clicks its row on the money history page, and opens its edit page
-to describe its form, while printing every response from zaim.net with digits in the path and the query values hidden.
-Delete this module once the items are scraped.
+Run as `uv run python -m zaimbackup.zaim.website.investigation.probe <start_date> <end_date>` with a short range that
+holds a split receipt. It picks the first record with `child_ids`, clicks its row on the money history page, and opens
+its edit page to describe its form, while printing every response from zaim.net with digits in the path and the query
+values hidden.
 """
 
 from __future__ import annotations
@@ -21,10 +21,10 @@ from urllib.parse import urlparse
 
 from zaimbackup.zaim.website.cli import load_website_config
 from zaimbackup.zaim.website.cli import parse_query
+from zaimbackup.zaim.website.investigation.skeleton import JsonSkeleton
 from zaimbackup.zaim.website.login import ZaimSession
 from zaimbackup.zaim.website.money import MoneyDetailsQuery
 from zaimbackup.zaim.website.money import ZaimMoneyPage
-from zaimbackup.zaim.website.skeleton import JsonSkeleton
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -32,7 +32,7 @@ if TYPE_CHECKING:
     from playwright.async_api import Response
 
     from playwrightscraping.async_api import ScrapingBrowser
-    from zaimbackup.config import WebsiteConfig
+    from zaimbackup.zaim.website.config import WebsiteConfig
 
 SUFFIXES_STATIC = (".js", ".css", ".png", ".jpg", ".gif", ".svg", ".ico", ".woff", ".woff2")
 # Marks the first element whose attribute holds the record ID as a whole number, and names it without its values.

@@ -22,12 +22,6 @@ FILE_NAMES_API = (
 )
 FILE_NAME_ACCOUNT_ID_MANUALLY_INPUT = "zaim_account_move_account_id_manually_input"
 FILE_NAME_ACCOUNT_ID_API_CONNECTION = "zaim_account_move_account_id_api_connection"
-# Maps each field of WebsiteConfig to the Docker secret defined in .devcontainer/compose.yaml.
-FILE_NAMES_WEBSITE = (
-    ("user_id", "zaim_website_user_id"),
-    ("password", "zaim_website_password"),
-    ("totp_secret", "zaim_website_totp_secret"),
-)
 
 
 @dataclass(frozen=True)
@@ -42,23 +36,12 @@ class ApiConfig:
 
 
 @dataclass(frozen=True)
-class WebsiteConfig:
-    """Credentials to log in to the Zaim website, including the TOTP secret of two-factor authentication."""
-
-    user_id: str
-    password: str
-    totp_secret: str
-
-
-@dataclass(frozen=True)
 class Config:
-    """Config for the Zaim API, move.py, and scraping the Zaim website."""
+    """Config for the Zaim API and move.py."""
 
     api: ApiConfig
     account_id_manually_input: int | None = None
     account_id_api_connection: int | None = None
-    # Read only from Docker secrets, so that the TOTP secret never sits in a plain file such as config.yml.
-    website: WebsiteConfig | None = None
 
     @classmethod
     def load(cls, *, path_secrets: Path = PATH_SECRETS, path_config_yml: Path = PATH_CONFIG_YML) -> Config:
@@ -102,7 +85,6 @@ class DockerSecrets(ConfigSource):
             api=ApiConfig(**{key: self._read(name) for key, name in FILE_NAMES_API}),
             account_id_manually_input=self._read_account_id(FILE_NAME_ACCOUNT_ID_MANUALLY_INPUT),
             account_id_api_connection=self._read_account_id(FILE_NAME_ACCOUNT_ID_API_CONNECTION),
-            website=self._read_website(),
         )
 
     def _read(self, name: str) -> str:
@@ -112,11 +94,6 @@ class DockerSecrets(ConfigSource):
         if not (self.path / name).is_file():
             return None
         return int(self._read(name))
-
-    def _read_website(self) -> WebsiteConfig | None:
-        if not all((self.path / name).is_file() for _, name in FILE_NAMES_WEBSITE):
-            return None
-        return WebsiteConfig(**{key: self._read(name) for key, name in FILE_NAMES_WEBSITE})
 
 
 class ConfigYml(ConfigSource):

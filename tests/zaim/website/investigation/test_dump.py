@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 Yukihiko Shinoda
 # SPDX-License-Identifier: MIT
-"""Tests for zaimbackup.zaim.website.dump."""
+"""Tests for zaimbackup.zaim.website.investigation.dump."""
 
 from __future__ import annotations
 
@@ -8,8 +8,8 @@ import json
 from datetime import date
 from typing import TYPE_CHECKING
 
-from zaimbackup.config import WebsiteConfig
-from zaimbackup.zaim.website.dump import MoneyDetailsDump
+from zaimbackup.zaim.website.config import WebsiteConfig
+from zaimbackup.zaim.website.investigation.dump import MoneyDetailsDump
 from zaimbackup.zaim.website.money import MoneyDetailsQuery
 
 if TYPE_CHECKING:

@@ -50,6 +50,19 @@ The project is a Zaim (Japanese personal finance app) backup and data manipulati
 - **[zaim/api/cache.py](zaimbackup/zaim/api/cache.py)** — `ZaimCache` caches API responses to `.cache_zaim_api/` (CSV for money, YAML for categories/genres/accounts) to avoid repeated API calls
 - **[zaim/api/joiner.py](zaimbackup/zaim/api/joiner.py)** — `Joiner` resolves foreign-key IDs in raw `MoneyTypeDef` records into nested objects, producing `Money` dataclass instances
 - **[zaim/api/models/](zaimbackup/zaim/api/models/)** — `TypedDict` and `dataclass` models for money, category, genre, and account
+- **[paths.py](zaimbackup/paths.py)** — `DIRECTORY_BACKUP` (`~/datasets/zaim-backup/`) and `DIRECTORY_WEBSITE` (its `website/`)
+- **[zaim/website/](zaimbackup/zaim/website/)** — backs up every record from the Zaim website with Playwright, since the API stops on 2026-12-07; run as `uv run python -m zaimbackup.zaim.website.backup <start_year>`. It saves the raw JSON (`years/<year>.json`, `receipts/<id>.json`), which keeps every ID, and derives `money.csv` in the Zaim CSV format shared by its download and upload ([zaim_csv.py](zaimbackup/zaim/website/zaim_csv.py))
+- **[zaim/website/investigation/](zaimbackup/zaim/website/investigation/)** — scripts that investigated the website (`dump`, `skeleton`, `probe`) and compare it with the API backup (`compare`)
+
+### Lifetime of the code
+
+The code falls into the following three groups, and the permanent group imports nothing from the other two, which [tests/zaim/website/test_dependencies.py](tests/zaim/website/test_dependencies.py) enforces:
+
+| Group | Code | Lifetime |
+| --- | --- | --- |
+| Permanent | `zaimbackup/paths.py`, `zaimbackup/zaim/__init__.py`, `zaimbackup/zaim/website/*.py` | Kept |
+| Investigation | `zaimbackup/zaim/website/investigation/`, `tests/zaim/website/investigation/` | Deleted with the API code |
+| API | `backup.py`, `move.py`, `zaimbackup/backup.py`, `zaimbackup/move.py`, `zaimbackup/config.py`, `zaimbackup/zaim/api/`, `config.yml.dist`, and their tests | Deleted by 2027-01-07, as the API terms require |
 
 ### Data flow
 
@@ -62,14 +75,16 @@ ZaimApi (pyzaim wrapper)
 
 ### Configuration
 
-`Config.load()` reads the OAuth1 keys for the Zaim API, move.py's two account IDs, and the Zaim website credentials from either of the following sources, in this order:
+`Config.load()` reads the OAuth1 keys for the Zaim API and move.py's two account IDs from either of the following sources, in this order:
 
-1. Docker secrets under `/run/secrets/` — used only when all five API secrets exist, so values from the two sources are never mixed; the account ID secrets and the three website secrets are optional, and the website credentials are read only from Docker secrets
+1. Docker secrets under `/run/secrets/` — used only when all five API secrets exist, so values from the two sources are never mixed; the account ID secrets are optional
 2. `config.yml` at the project root (template: [config.yml.dist](config.yml.dist))
 
 The Docker secret names follow [.devcontainer/compose.yaml](.devcontainer/compose.yaml) and are mapped to `ApiConfig` fields by `FILE_NAMES_API` in [config.py](zaimbackup/config.py); note `zaim_api_customer_*` maps to `consumer_*`. Callers pass the API keys as `ZaimApi(**asdict(config.api))`.
 
 To obtain an access token for the first time, run `python -m zaimbackup.zaim.api.access_token`.
+
+`WebsiteConfig.load()` in [zaim/website/config.py](zaimbackup/zaim/website/config.py) reads the website credentials (`user_id`, `password`, `totp_secret`) only from the three `zaim_website_*` Docker secrets, independently of the API secrets, so that it outlives the API.
 
 ### Tooling notes
 

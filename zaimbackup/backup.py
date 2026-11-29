@@ -7,28 +7,23 @@ from __future__ import annotations
 import csv
 from dataclasses import asdict
 from logging import getLogger
-from pathlib import Path
 from typing import TYPE_CHECKING
 
 import yaml
 
 from zaimbackup.config import Config
+from zaimbackup.paths import DIRECTORY_BACKUP
 from zaimbackup.zaim.api import ZaimApi
 from zaimbackup.zaim.api.models.money import MoneyTypeDef
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
     from collections.abc import Sequence
+    from pathlib import Path
 
     from zaimbackup.zaim.api.models.account import Account
     from zaimbackup.zaim.api.models.category import Category
     from zaimbackup.zaim.api.models.genre import Genre
-
-# Kept outside the repository so that confidential data never shows up in Git or in the working tree,
-# and so that the deny rule on ~/datasets in Claude Code's managed settings covers it:
-# - Claude Codeに見せない技術: AIに入力できないデータを分析する
-#   https://zenn.dev/green_tea/articles/a994964786cb4f
-DIRECTORY_BACKUP = Path.home() / "datasets" / "zaim-backup"
 
 
 def save_as_csv(file_path: Path, data: list[MoneyTypeDef]) -> None:
