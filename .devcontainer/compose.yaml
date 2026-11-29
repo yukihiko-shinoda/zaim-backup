@@ -1,0 +1,86 @@
+services:
+  # Update this to the name of the service you want to work with in your docker-compose.yml file
+  zaim-backup:
+    # Uncomment if you want to override the service's Dockerfile to one in the .devcontainer
+    # folder. Note that the path of the Dockerfile and context is relative to the *primary*
+    # docker-compose.yml file (the first in the devcontainer.json "dockerComposeFile"
+    # array). The sample below assumes your primary file is in the root of your project.
+    #
+    # build:
+    #   context: .
+    #   dockerfile: .devcontainer/Dockerfile
+    image: futureys/claude-code-python-development:20261128202000
+
+    # Follows the development settings of the parent workspace (/workspace/compose.yml).
+    secrets:
+      # For git-agent-credential-helper.sh in the base image (futureys/claude-code-python-development).
+      - source: GIT_AUTH_TOKEN
+      # For the Slack notifications of hookbell, configured as Claude Code hooks in ~/.claude/settings.json.
+      # hookbell reads the webhook URL from /run/secrets/slack_webhook_url.
+      - source: slack_webhook_url
+      - source: slack_bot_token
+      - source: hookbell_slack_channel_id
+      - source: hookbell_slack_allowed_user_id
+      # Zaim API
+      - source: zaim_api_customer_id
+      - source: zaim_api_customer_secret
+      - source: zaim_api_access_token
+      - source: zaim_api_access_token_secret
+      - source: zaim_api_oauth_verifier
+      - source: zaim_account_move_account_id_manually_input
+      - source: zaim_account_move_account_id_api_connection
+    # Uncomment the next four lines if you will use a ptrace-based debugger like C++, Go, and Rust.
+    # cap_add:
+    #   - SYS_PTRACE
+    # Claude Code's built-in Bash sandbox uses bubblewrap, which needs the unshare/mount/
+    # pivot_root syscalls to build its sandbox -- Docker's default seccomp filter blocks
+    # those, so it's removed here:
+    # https://github.com/containers/bubblewrap/issues/505
+    security_opt:
+      - seccomp:unconfined
+    tmpfs:
+      - /root/.config/gh
+    volumes:
+      # Update this to wherever you want VS Code to mount the folder of your project
+      - ..:/workspace:cached
+      - /workspace/.venv
+      - ~/.claude:/root/.claude
+      - ~/.claude.json:/root/.claude.json
+      # Backups are saved under ~/datasets/zaim-backup/ (see zaimbackup/backup.py),
+      # so they have to live on the host to survive rebuilding the container.
+      - ~/datasets:/root/datasets
+      # - Using uv in Docker | uv
+      #   https://docs.astral.sh/uv/guides/integration/docker/#caching
+      - uv-cache:/root/.cache/uv
+      - uv-python:/root/.local/share/uv/python
+
+    # Overrides default command so things don't shut down after the process ends.
+    command: sleep infinity
+volumes:
+  uv-cache:
+  uv-python:
+secrets:
+  GIT_AUTH_TOKEN:
+    environment: GIT_AUTH_TOKEN
+  slack_webhook_url:
+    environment: SLACK_WEBHOOK_URL
+  slack_bot_token:
+    environment: SLACK_BOT_TOKEN
+  hookbell_slack_channel_id:
+    environment: HOOKBELL_SLACK_CHANNEL_ID
+  hookbell_slack_allowed_user_id:
+    environment: HOOKBELL_SLACK_ALLOWED_USER_ID
+  zaim_api_customer_id:
+    environment: ZAIM_API_CUSTOMER_ID
+  zaim_api_customer_secret:
+    environment: ZAIM_API_CUSTOMER_SECRET
+  zaim_api_access_token:
+    environment: ZAIM_API_ACCESS_TOKEN
+  zaim_api_access_token_secret:
+    environment: ZAIM_API_ACCESS_TOKEN_SECRET
+  zaim_api_oauth_verifier:
+    environment: ZAIM_API_OAUTH_VERIFIER
+  zaim_account_move_account_id_manually_input:
+    environment: ZAIM_ACCOUNT_MOVE_ACCOUNT_ID_MANUALLY_INPUT
+  zaim_account_move_account_id_api_connection:
+    environment: ZAIM_ACCOUNT_MOVE_ACCOUNT_ID_API_CONNECTION
