@@ -9,7 +9,14 @@ from unittest.mock import MagicMock
 
 import pytest
 
+from zaimbackup.config import FILE_NAME_ACCOUNT_ID_API_CONNECTION
+from zaimbackup.config import FILE_NAME_ACCOUNT_ID_MANUALLY_INPUT
+from zaimbackup.config import FILE_NAMES_API
+from zaimbackup.config import ApiConfig
+
 if TYPE_CHECKING:
+    from pathlib import Path
+
     from zaimbackup.zaim.api.models.account import Account
     from zaimbackup.zaim.api.models.category import Category
     from zaimbackup.zaim.api.models.genre import Genre
@@ -68,17 +75,81 @@ def mock_zaim_api() -> MagicMock:
     return mock
 
 
+FAKE_CREDENTIAL = "fake"
+
+
 @pytest.fixture
 def fake_config() -> MagicMock:
     """MagicMock standing in for Config; carries the expected .api shape."""
     cfg = MagicMock()
-    cfg.api = {
-        "consumer_id": "fake",
-        "consumer_secret": "fake",  # nosec: B105 -- fake credentials
-        "access_token": "fake",
-        "access_token_secret": "fake",
-        "oauth_verifier": "fake",
-    }
+    cfg.api = ApiConfig(
+        consumer_id=FAKE_CREDENTIAL,
+        consumer_secret=FAKE_CREDENTIAL,
+        access_token=FAKE_CREDENTIAL,
+        access_token_secret=FAKE_CREDENTIAL,
+        oauth_verifier=FAKE_CREDENTIAL,
+    )
     cfg.account_id_manually_input = 100
     cfg.account_id_api_connection = 200
     return cfg
+
+
+ACCOUNT_ID_MANUALLY_INPUT_SECRET = 11
+ACCOUNT_ID_API_CONNECTION_SECRET = 12
+ACCOUNT_ID_MANUALLY_INPUT_YML = 1
+ACCOUNT_ID_API_CONNECTION_YML = 2
+CONFIG_YML = f"""\
+api:
+  consumer_id: yml_consumer_id
+  consumer_secret: yml_consumer_secret
+  access_token: yml_access_token
+  access_token_secret: yml_access_token_secret
+  oauth_verifier: yml_oauth_verifier
+account_id_manually_input: {ACCOUNT_ID_MANUALLY_INPUT_YML}
+account_id_api_connection: {ACCOUNT_ID_API_CONNECTION_YML}
+"""
+
+
+@pytest.fixture(name="path_secrets")
+def fixture_path_secrets(tmp_path: Path) -> Path:
+    """Empty directory standing in for /run/secrets."""
+    path = tmp_path / "secrets"
+    path.mkdir()
+    return path
+
+
+@pytest.fixture(name="path_secrets_api")
+def fixture_path_secrets_api(path_secrets: Path) -> Path:
+    """Secrets directory holding every secret required by the Zaim API, but no account IDs."""
+    for key, name in FILE_NAMES_API:
+        (path_secrets / name).write_text(f"secret_{key}\n", encoding="utf-8")
+    return path_secrets
+
+
+@pytest.fixture
+def path_secrets_all(path_secrets_api: Path) -> Path:
+    """Secrets directory holding the Zaim API secrets and both account IDs."""
+    (path_secrets_api / FILE_NAME_ACCOUNT_ID_MANUALLY_INPUT).write_text(
+        f"{ACCOUNT_ID_MANUALLY_INPUT_SECRET}\n",
+        encoding="utf-8",
+    )
+    (path_secrets_api / FILE_NAME_ACCOUNT_ID_API_CONNECTION).write_text(
+        f"{ACCOUNT_ID_API_CONNECTION_SECRET}\n",
+        encoding="utf-8",
+    )
+    return path_secrets_api
+
+
+@pytest.fixture
+def path_secrets_partial(path_secrets: Path) -> Path:
+    """Secrets directory holding only one of the secrets required by the Zaim API."""
+    _, name = FILE_NAMES_API[0]
+    (path_secrets / name).write_text("secret", encoding="utf-8")
+    return path_secrets
+
+
+@pytest.fixture
+def path_config_yml(tmp_path: Path) -> Path:
+    path = tmp_path / "config.yml"
+    path.write_text(CONFIG_YML, encoding="utf-8")
+    return path

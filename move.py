@@ -15,7 +15,7 @@ getLogger().setLevel(WARNING)
 
 
 def main() -> None:
-    Move(Config())()
+    Move(Config.load())()
 
 
 if __name__ == "__main__":

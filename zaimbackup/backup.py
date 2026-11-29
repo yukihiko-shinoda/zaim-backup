@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import csv
+from dataclasses import asdict
 from logging import getLogger
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -48,7 +49,7 @@ def main(directory: Path = DIRECTORY_BACKUP) -> None:
     The master data is saved because the money records hold only IDs of categories, genres, and accounts, and the Zaim
     API that resolves them will be discontinued on 2026-12-07.
     """
-    api = ZaimApi(**Config().api)
+    api = ZaimApi(**asdict(Config.load().api))
     logger = getLogger(__name__)
     logger.debug(api.verify())
     directory.mkdir(parents=True, exist_ok=True)
