@@ -9,7 +9,7 @@ services:
     # build:
     #   context: .
     #   dockerfile: .devcontainer/Dockerfile
-    image: futureys/claude-code-python-development:20261128202000
+    image: futureys/claude-code-playwright-python:20261128202000
 
     # Follows the development settings of the parent workspace (/workspace/compose.yml).
     secrets:
