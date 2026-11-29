@@ -62,9 +62,9 @@ ZaimApi (pyzaim wrapper)
 
 ### Configuration
 
-`Config.load()` reads the OAuth1 keys for the Zaim API and move.py's two account IDs from either of the following sources, in this order:
+`Config.load()` reads the OAuth1 keys for the Zaim API, move.py's two account IDs, and the Zaim website credentials from either of the following sources, in this order:
 
-1. Docker secrets under `/run/secrets/` — used only when all five API secrets exist, so values from the two sources are never mixed; the account ID secrets are optional
+1. Docker secrets under `/run/secrets/` — used only when all five API secrets exist, so values from the two sources are never mixed; the account ID secrets and the three website secrets are optional, and the website credentials are read only from Docker secrets
 2. `config.yml` at the project root (template: [config.yml.dist](config.yml.dist))
 
 The Docker secret names follow [.devcontainer/compose.yaml](.devcontainer/compose.yaml) and are mapped to `ApiConfig` fields by `FILE_NAMES_API` in [config.py](zaimbackup/config.py); note `zaim_api_customer_*` maps to `consumer_*`. Callers pass the API keys as `ZaimApi(**asdict(config.api))`.

@@ -29,6 +29,10 @@ services:
       - source: zaim_api_oauth_verifier
       - source: zaim_account_move_account_id_manually_input
       - source: zaim_account_move_account_id_api_connection
+      # Zaim website
+      - source: zaim_website_user_id
+      - source: zaim_website_password
+      - source: zaim_website_totp_secret
     # Uncomment the next four lines if you will use a ptrace-based debugger like C++, Go, and Rust.
     # cap_add:
     #   - SYS_PTRACE
@@ -84,3 +88,9 @@ secrets:
     environment: ZAIM_ACCOUNT_MOVE_ACCOUNT_ID_MANUALLY_INPUT
   zaim_account_move_account_id_api_connection:
     environment: ZAIM_ACCOUNT_MOVE_ACCOUNT_ID_API_CONNECTION
+  zaim_website_user_id:
+    environment: ZAIM_WEBSITE_USER_ID
+  zaim_website_password:
+    environment: ZAIM_WEBSITE_PASSWORD
+  zaim_website_totp_secret:
+    environment: ZAIM_WEBSITE_TOTP_SECRET

@@ -12,6 +12,7 @@ import pytest
 from zaimbackup.config import FILE_NAME_ACCOUNT_ID_API_CONNECTION
 from zaimbackup.config import FILE_NAME_ACCOUNT_ID_MANUALLY_INPUT
 from zaimbackup.config import FILE_NAMES_API
+from zaimbackup.config import FILE_NAMES_WEBSITE
 from zaimbackup.config import ApiConfig
 
 if TYPE_CHECKING:
@@ -137,6 +138,14 @@ def path_secrets_all(path_secrets_api: Path) -> Path:
         f"{ACCOUNT_ID_API_CONNECTION_SECRET}\n",
         encoding="utf-8",
     )
+    return path_secrets_api
+
+
+@pytest.fixture
+def path_secrets_website(path_secrets_api: Path) -> Path:
+    """Secrets directory holding the Zaim API secrets and the website credentials."""
+    for key, name in FILE_NAMES_WEBSITE:
+        (path_secrets_api / name).write_text(f"secret_{key}\n", encoding="utf-8")
     return path_secrets_api
 
 
