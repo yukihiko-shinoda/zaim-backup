@@ -28,7 +28,7 @@ class WebsiteConfig:
     def load(cls, path_secrets: Path = PATH_SECRETS) -> WebsiteConfig | None:
         """Return the credentials from Docker secrets, or None unless all three secrets exist.
 
-        They are read only from Docker secrets, so that the TOTP secret never sits in a plain file such as config.yml.
+        They are read only from Docker secrets, so that the TOTP secret never sits in a plain file in the repository.
         """
         paths = {key: path_secrets / name for key, name in FILE_NAMES_WEBSITE}
         if not all(path.is_file() for path in paths.values()):

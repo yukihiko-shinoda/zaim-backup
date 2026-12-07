@@ -21,14 +21,6 @@ services:
       - source: slack_bot_token
       - source: hookbell_slack_channel_id
       - source: hookbell_slack_allowed_user_id
-      # Zaim API
-      - source: zaim_api_customer_id
-      - source: zaim_api_customer_secret
-      - source: zaim_api_access_token
-      - source: zaim_api_access_token_secret
-      - source: zaim_api_oauth_verifier
-      - source: zaim_account_move_account_id_manually_input
-      - source: zaim_account_move_account_id_api_connection
       # Zaim website
       - source: zaim_website_user_id
       - source: zaim_website_password
@@ -50,7 +42,7 @@ services:
       - /workspace/.venv
       - ~/.claude:/root/.claude
       - ~/.claude.json:/root/.claude.json
-      # Backups are saved under ~/datasets/zaim-backup/ (see zaimbackup/backup.py),
+      # Backups are saved under ~/datasets/zaim-backup/ (see zaimbackup/paths.py),
       # so they have to live on the host to survive rebuilding the container.
       - ~/datasets:/root/datasets
       # - Using uv in Docker | uv
@@ -74,20 +66,6 @@ secrets:
     environment: HOOKBELL_SLACK_CHANNEL_ID
   hookbell_slack_allowed_user_id:
     environment: HOOKBELL_SLACK_ALLOWED_USER_ID
-  zaim_api_customer_id:
-    environment: ZAIM_API_CUSTOMER_ID
-  zaim_api_customer_secret:
-    environment: ZAIM_API_CUSTOMER_SECRET
-  zaim_api_access_token:
-    environment: ZAIM_API_ACCESS_TOKEN
-  zaim_api_access_token_secret:
-    environment: ZAIM_API_ACCESS_TOKEN_SECRET
-  zaim_api_oauth_verifier:
-    environment: ZAIM_API_OAUTH_VERIFIER
-  zaim_account_move_account_id_manually_input:
-    environment: ZAIM_ACCOUNT_MOVE_ACCOUNT_ID_MANUALLY_INPUT
-  zaim_account_move_account_id_api_connection:
-    environment: ZAIM_ACCOUNT_MOVE_ACCOUNT_ID_API_CONNECTION
   zaim_website_user_id:
     environment: ZAIM_WEBSITE_USER_ID
   zaim_website_password:
