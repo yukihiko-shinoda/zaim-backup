@@ -3,7 +3,6 @@ dev = [
     "invokelint[basic]>=0.23.0",
     "pyvelocity;python_version >= '3.9'",
     "types-pyyaml",
-    "types-requests-oauthlib",
 ]
 
 [project]
@@ -11,9 +10,12 @@ name = "zaimbackup"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
+    # Pinned to the version that the devcontainer image bundles browsers for (see .devcontainer/compose.yaml).
+    "playwright==1.65.2",
+    "playwrightscraping",
     "pydantictypes",
+    "pyotp",
     "pyyaml",
-    "pyzaim",
 ]
 
 [tool.setuptools.packages.find]
@@ -21,6 +23,9 @@ include = [
     "zaimbackup",
     "zaimbackup.*",
 ]
+
+[tool.uv.sources]
+playwrightscraping = { git = "https://github.com/yukihiko-shinoda/playwright-scraping" }
 
 [tool.bandit.assert_used]
 skips = [
@@ -81,12 +86,6 @@ exclude = [
 [tool.mypy]
 strict = true
 
-[[tool.mypy.overrides]]
-module = [
-    "pyzaim",
-]
-ignore_missing_imports = true
-
 [tool.pylint]
 disable = [
     # We check line length by flake8-bugbear B950.
@@ -98,13 +97,6 @@ docstring-min-length = "7"
 
 [tool.pylint.format]
 max-line-length = 119
-
-[tool.pylint.design]
-# Money directly mirrors the Zaim API response and needs 22 fields.
-max-attributes = "25"
-# ZaimApi.__init__ takes 5 OAuth credentials; pylint counts self, making 6.
-max-args = "6"
-max-positional-arguments = "6"
 
 [tool.pylint.options]
 # Since this rule against single responsibility principle.
@@ -128,6 +120,7 @@ external = [
     "B043",
     "B901",
     "B903",
+    "B907",
     "B909",
     "B950",
     "DUO",  # dlint

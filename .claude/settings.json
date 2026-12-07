@@ -27,21 +27,11 @@
     "ask": [
       "Bash(git push:*)",
       "Bash(rm:*)"
-    ],
-    "deny": [
-      "Read(./config.yml)",
-      "Read(./money.csv)",
-      "Read(./.cache_zaim_api/*)"
     ]
   },
   "sandbox": {
     "enabled": true,
-    "filesystem": {
-      "denyRead": [
-        "./config.yml",
-        "./money.csv",
-        "./.cache_zaim_api/*"
-      ]
-    }
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false
   }
 }
