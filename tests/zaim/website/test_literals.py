@@ -28,3 +28,9 @@ class TestJsonLiterals:
     def test_ignores_scripts_with_src(self) -> None:
         """An external script holds no literal, even when it has inline text."""
         assert JsonLiterals('<script src="a.js">var a = {"b": 1};</script>').values == []
+
+    def test_end_tag_with_space(self) -> None:
+        """A script end tag with a space before `>` still closes the script."""
+        assert JsonLiterals('<SCRIPT type="text/javascript">var a = {"b": 1};</script ><p>{"c": 2}</p>').values == [
+            {"b": 1},
+        ]

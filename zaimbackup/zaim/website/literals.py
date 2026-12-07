@@ -7,15 +7,39 @@ from __future__ import annotations
 import contextlib
 import json
 import re
+from html.parser import HTMLParser
 from typing import TYPE_CHECKING
 from typing import Any
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-PATTERN_SCRIPT_INLINE = re.compile(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", re.DOTALL | re.IGNORECASE)
 QUOTES = "\"'`"
 PATTERN_OPENER = re.compile(r"[\[{]")
+
+
+class InlineScripts(HTMLParser):
+    """The texts of the scripts in an HTML page that have no `src` attribute."""
+
+    def __init__(self, html: str) -> None:
+        super().__init__()
+        self.texts: list[str] = []
+        self._chunks: list[str] | None = None
+        self.feed(html)
+        self.close()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "script" and all(name != "src" for name, _ in attrs):
+            self._chunks = []
+
+    def handle_data(self, data: str) -> None:
+        if self._chunks is not None:
+            self._chunks.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "script" and self._chunks is not None:
+            self.texts.append("".join(self._chunks))
+            self._chunks = None
 
 
 class JsonLiterals:
@@ -26,9 +50,7 @@ class JsonLiterals:
     """
 
     def __init__(self, html: str) -> None:
-        self.values: list[Any] = [
-            value for script in PATTERN_SCRIPT_INLINE.findall(html) for value in self._parse(script)
-        ]
+        self.values: list[Any] = [value for script in InlineScripts(html).texts for value in self._parse(script)]
 
     def find(self, *keys: str) -> dict[str, Any]:
         """Return the first object that has every key in `keys`."""
