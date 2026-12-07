@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from typing import Any
 
 from playwrightscraping.page import WebPage
+
 from zaimbackup.zaim.website.literals import JsonLiterals
 
 if TYPE_CHECKING:

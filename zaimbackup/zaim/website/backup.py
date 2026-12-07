@@ -37,6 +37,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from playwrightscraping.async_api import ScrapingBrowser
+
     from zaimbackup.zaim.website.config import WebsiteConfig
     from zaimbackup.zaim.website.models import Item
 
