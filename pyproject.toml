@@ -11,7 +11,7 @@ version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
     # Pinned to the version that the devcontainer image bundles browsers for (see .devcontainer/compose.yaml).
-    "playwright==1.65.2",
+    "playwright==1.65.3",
     "playwrightscraping",
     "pydantictypes",
     "pyotp",
