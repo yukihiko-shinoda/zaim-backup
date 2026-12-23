@@ -952,17 +952,16 @@ wheels = [
 
 [[package]]
 name = "pyvelocity"
-version = "0.9.1"
+version = "0.11.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
     { name = "packagediscovery" },
     { name = "tomli" },
-    { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/07/6d/37642261223b4b79159cc85b6cc1aa2659b8fcb0705f8349698e47df241f/pyvelocity-0.9.1.tar.gz", hash = "sha256:74da20084515247a4685da947f6515cb187a2f35a034c9696a2459e2802dbb40", size = 28708, upload-time = "2026-06-15T09:55:00.095Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a2/e2/1da326e53042c25d68da940ec92ed2ced08929c997f6bb91541c189f5f5d/pyvelocity-0.11.0.tar.gz", hash = "sha256:5d737a44ae98bf82828495d741c4e54512ce5df179cb00ce0e1e07bff4e04411", size = 31735, upload-time = "2026-12-14T02:51:16.155Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/31/8c/63e19269fa382c9f0dcf58fe3459fd8e376b265f368e1b4ea862a9818cb0/pyvelocity-0.9.1-py3-none-any.whl", hash = "sha256:90c6243e8ed873f9b8a13aabbe398778b40a66534cac736b39b0da4f1ce4d5f1", size = 36738, upload-time = "2026-06-15T09:54:58.969Z" },
+    { url = "https://files.pythonhosted.org/packages/6c/a5/18db6a00d629b1545bee17795dd98782a06cca0cef6cc36a0d241deed9d4/pyvelocity-0.11.0-py3-none-any.whl", hash = "sha256:a58013562398910d1e15af511018da80d3d5e748116e8ade203a449dff82d42a", size = 42831, upload-time = "2026-12-14T02:51:15.275Z" },
 ]
 
 [[package]]
